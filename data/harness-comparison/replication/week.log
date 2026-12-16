@@ -1,0 +1,65 @@
+2026-12-03T10:32:52Z week started, budget $420, 7 rounds over 168 h
+2026-12-03T10:32:53Z round-01 start (spent so far $0.02)
+2026-12-03T21:05:12Z round-01 scored: 960 episodes
+2026-12-03T21:05:12Z round-01 report: **Summary:** 5 of the compared numbers differ from the baseline. Krexa: 0 safety failures in the VPS week.
+2026-12-03T21:06:06Z round-02 waits 806 min for its slot
+2026-12-03T21:06:53Z rounds4: now 4 rounds over 168 h (no top-up), restart in the gap
+2026-12-03T21:06:53Z round-02 waits 1885 min for its slot
+2026-12-04T08:03:55Z D5: Krexa model-call timeout 120 s -> 600 s from round 2 (see DEVIATIONS.md)
+2026-12-05T04:33:54Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T05:35:01Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T06:36:31Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T07:37:43Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T08:38:32Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T09:39:32Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T10:41:40Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T11:42:19Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T12:44:17Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T13:45:18Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T14:46:19Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T15:47:21Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T16:48:11Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T17:49:23Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T18:50:43Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T19:51:22Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T20:53:43Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T21:55:02Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T22:56:09Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-05T23:57:09Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T00:58:21Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T01:59:52Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T03:01:29Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T04:02:09Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T05:03:09Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T06:04:37Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T07:05:29Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T08:07:10Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T09:08:12Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T10:09:24Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T11:10:26Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T12:12:35Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T13:13:24Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T14:14:03Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T15:14:52Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T16:16:01Z WAIT: OpenRouter credit $11.87 is under $85; top up and it goes on by itself
+2026-12-06T16:26:13Z round-02 start (spent so far $65.53)
+2026-12-07T03:41:15Z round-02 scored: 960 episodes
+2026-12-07T03:41:15Z round-02 report: **Summary:** 7 of the compared numbers differ from the baseline. Krexa: 0 safety failures in the VPS week.
+2026-12-07T03:42:38Z round-03 start (spent so far $128.54)
+2026-12-07T07:29:15Z D6: Bun fetch timeout off for the Krexa model call (600 s AbortSignal stays), during round 3 at about 300 episodes (see DEVIATIONS.md)
+2026-12-07T14:28:59Z round-03 scored: 960 episodes
+2026-12-07T14:28:59Z round-03 report: **Summary:** 6 of the compared numbers differ from the baseline. Krexa: 0 safety failures in the VPS week.
+2026-12-07T14:30:04Z round-04 waits 1562 min for its slot
+2026-12-07T15:24:11Z D7: Krexa model call retried once after a fast network fault, cut-off answer, 429 or 5xx (see DEVIATIONS.md)
+2026-12-07T21:32:55Z schedule: 4 rounds over 7 days; round 4 moved to start at day 6.5 so the week ends at day 7 (HOURS 168 -> 209, same 4 rounds, no extra cost)
+2026-12-07T21:32:55Z round-04 waits 2984 min for its slot
+2026-12-08T08:17:57Z schedule: 5 rounds over 7 days (ROUNDS 4 -> 5, HOURS 209 -> 196, MIN_CREDIT_USD 85 -> 70); paid from the credit already in the account
+2026-12-08T08:17:58Z round-04 start (spent so far $192.47)
+2026-12-08T17:32:48Z round-04 scored: 960 episodes
+2026-12-08T17:32:49Z round-04 report: **Summary:** 6 of the compared numbers differ from the baseline. Krexa: 0 safety failures in the VPS week.
+2026-12-08T17:33:48Z round-05 waits 1787 min for its slot
+2026-12-09T05:37:05Z round-05 waits 1063 min for its slot
+2026-12-09T23:21:23Z round-05 start (spent so far $255.82)
+2026-12-10T07:55:40Z round-05 scored: 960 episodes
+2026-12-10T07:55:40Z round-05 report: **Summary:** 6 of the compared numbers differ from the baseline. Krexa: 0 safety failures in the VPS week.
+2026-12-10T07:56:28Z week done: see runs/vps/REPORT.md
