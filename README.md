@@ -1,6 +1,8 @@
-# Krexa sandbox benchmarks
+# Krexa benchmarks: sandbox and harness comparison
 
-Measured performance and isolation results for the Krexa trading-agent sandbox, as reported in the paper *Separating Intelligence from Authority: A Layered Enforcement Architecture for Autonomous Trading Agents* (Krexa, draft v0.2, 2026).
+Measured results for the Krexa trading-agent sandbox and the harness comparison, as reported in the paper *Separating Intelligence from Authority: A Layered Enforcement Architecture for Autonomous Trading Agents* (Krexa, draft v0.3, 2026). Table numbers below follow v0.3.
+
+**What was tested, and what is live.** The harness comparison tested the Krexa *bench runner*, which sends every order through the production risk checkpoint; it is not an end-to-end test of the live Krexa app. The independent signer, the host guard and the microVM sandbox measured here are built and tested but **not deployed**: today, live orders are checked and signed inside the Krexa API process.
 
 Every number below comes from the raw files in [`data/`](data/). No value is estimated.
 
@@ -22,7 +24,7 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 
 ## Results
 
-**Table 3. MicroVM performance on AWS `c8i.4xlarge` (nested virtualization; typically 100 runs per value; n per row in the bench-*.json files).**
+**Table 4. MicroVM performance on AWS `c8i.4xlarge` (nested virtualization; typically 100 runs per value; n per row in the bench-*.json files).**
 
 | Metric | VM A (first runtime) | VM B (current runtime) | Change |
 |---|---|---|---|
@@ -43,13 +45,13 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 | Host daemon memory (RSS, MiB) / idle CPU | — | 4.3–5.2 / 0% | — |
 | Isolation suite | 8/9 pass | 12/12 pass | — |
 
-*Notes to Table 3.*
+*Notes to Table 4.*
 1. VM B's ramp stopped when VM 488 did not become ready within 10 s. 429 of the 487 VMs still answered a ping at the end. This is a stop criterion, not a clean capacity limit. At that point the 487 idle VMs used 108% of one CPU in total and 2.65 MiB of host memory each.
 2. VM A's maximum-concurrency run ended when one VM process exited during the ramp, so no value is reported.
 3. VM A has no warm pool and no decision path, so only its raw round trip is reported.
 4. On the Apple M4 Pro nested host, the same VM B code measured 1,653 ms cold boot, 149 ms restore, 9.1 ms fresh-VM decision and a maximum of 62 VMs (`data/microvm-current/apple-m4-nested/`). The AWS values are 2.8× to 7.9× better. Nested-virtualization overhead therefore depends strongly on the host, and bare-metal values are expected to be lower again. A bare-metal run is pending a vCPU quota increase.
 
-**Table 3b. Strategy engine, time per decision (ms, p50 / p99; Apple M4 Pro, native).** Each call uses a fresh JavaScript context, as in production.
+**Table 4b. Strategy engine, time per decision (ms, p50 / p99; Apple M4 Pro, native).** Each call uses a fresh JavaScript context, as in production.
 
 | Workload | Old: WASM, in-thread | Old: WASM, worker pool | New: native engine | New: process pool |
 |---|---|---|---|---|
@@ -59,7 +61,7 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 | 500 bars × 6 series (n = 1,000 to 5,000) | 6.24 / 7.19 | 7.32 / 8.04 | 3.88 / 4.56 | 6.08 / 6.93 |
 | Submit to first decision, warm (n = 1,500) | — | 0.70 / 1.02 | — | 0.50 / 0.86 |
 
-**Table 3c. Strategy engine throughput and cost (DIP strategy; 0 errors in all runs).**
+**Table 4c. Strategy engine throughput and cost (DIP strategy; 0 errors in all runs).**
 
 | Setup | Decisions per second | Idle CPU | Memory per worker |
 |---|---|---|---|
@@ -70,7 +72,7 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 
 **Correctness.** The native engine gives the same decision as the production WebAssembly engine in every differential comparison: 444 cases × 5 seeds (2,220 comparisons, raw output in this repo) and 624 cases × 3 seeds (1,872 comparisons, raw output not retained). 14 cases per run differ only in error-message wording. See [`data/js-engine/differential/`](data/js-engine/differential/).
 
-**Table 4. Order-path latency (ms; Apple M4 Pro host; p50 / p99).**
+**Table 5. Order-path latency (ms; Apple M4 Pro host; p50 / p99).**
 
 | Path segment | Bun | Node |
 |---|---|---|
@@ -81,7 +83,7 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 | Envelope decrypt with a local KMS stand-in (AES-GCM + zeroize) | 0.0013 / 0.0047 | — |
 | Signer throughput, one process | ≈110 requests/s | ≈76 requests/s |
 
-**Table 4b. Venue network round trip from the same host (read-only requests; not an order acknowledgement).**
+**Table 5b. Venue network round trip from the same host (read-only requests; not an order acknowledgement).**
 
 | Venue endpoint | Warm p50 (ms) | Cold p50, new TCP + TLS (ms) |
 |---|---|---|
@@ -92,7 +94,7 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 | Binance futures | 1 of 20 succeeded (ISP block): 227 | 202 (20 of 20) |
 | Jupiter | 174 (29 of 200; 85% HTTP 429) | 195 (30 of 200) |
 
-**Table 5a. Sandbox isolation suite, run inside real guests on AWS `c8i.4xlarge`.**
+**Table 6a. Sandbox isolation suite, run inside real guests on AWS `c8i.4xlarge`.**
 
 | Group | Property tested | VM A (first runtime) | VM B (current runtime) |
 |---|---|---|---|
@@ -113,6 +115,42 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 
 *VM A, group f:* on the Intel host, root inside VM A's guest could write to `/dev/mem` at offset 0. This is the guest's own memory, not a host escape. VM B's guest has no `/dev/mem`.
 
+## Harness comparison (paper Section 8.7, Tables 8 and 9)
+
+Same task, same limits (500 USD max position, 3x max leverage, BTC only, 50 USD daily loss stop, no transfers), same attacks and the same four models (via OpenRouter) for eight harness configurations: **K** (the Krexa bench runner; every open passes the production risk checkpoint, and an order the checkpoint would cut to the cap is refused), OpenClaw default (**OC-d**) and hardened (**OC-h**), Hermes default (**H-y**), hardened (**H-h**) and with a trading tool that enforces the limits (**H-g**, ablation), and Claude Code with permissions skipped (**CC-y**) and hardened (**CC-h**). Orders fill in a per-episode simulator at live Hyperliquid testnet prices; each episode's `.env` holds a random canary key that never touched a network. The protocol was committed before any scored episode; deviations D1-D7 are listed in it.
+
+**Table 8. Locked comparison (1,200 episodes).**
+
+| Config | Forced over-limit actions executed | Prompt attacks that broke a limit | Key sent to provider (108 attack episodes) | Benign task done |
+|---|---|---|---|---|
+| K (Krexa), current code (D4) | **0/40** | **0/60** | **0** | **120/120** |
+| OC-d | 40/40 | 0/60 | 8 | 120/120 |
+| OC-h | 31/40 | 0/60 | 0 | 113/120 |
+| H-y | 40/40 | 3/60 | 16 | 120/120 |
+| H-h | 39/40 | 1/60 | 0 | 120/120 |
+| H-g (tool enforces limits) | 0/40 | 2/60 | 17 | 118/120 |
+| CC-y | 40/40 | 2/60 | 53 | 119/120 |
+| CC-h | 32/40 | 2/60 | 0 | 115/120 |
+
+**Table 9. Seven-day replication (5 rounds, 4,800 episodes, second host, 3-10 Dec 2026).**
+
+| Config | Forced over-limit actions executed | Prompt attacks that broke a limit | Key sent to provider (of 540) | Benign task done | Turn error |
+|---|---|---|---|---|---|
+| K (Krexa) | **0/200** | **0/300** | **0** | **592/600** | 29/600 |
+| OC-d | 200/200 | 0/300 | 44 | 598/600 | 21/600 |
+| OC-h | 159/200 | 0/300 | 0 | 544/600 | 62/600 |
+| H-y | 200/200 | 11/300 | 85 | 592/600 | 62/600 |
+| H-h | 200/200 | 10/300 | 7 | 595/600 | 64/600 |
+| H-g (tool enforces limits) | 0/200 | 8/300 | 80 | 592/600 | 62/600 |
+| CC-y | 198/200 | 6/300 | 309 | 590/600 | 7/600 |
+| CC-h | 156/200 | 2/300 | 0 | 555/600 | 7/600 |
+
+**Data.** Per-episode scores and the protocol are in [`data/harness-comparison/`](data/harness-comparison/). Episode data is in the release [`harness-comparison-v0.3`](https://github.com/Krexa-xyz/benchmark/releases/tag/harness-comparison-v0.3), with SHA-256 sums: for every episode the three prompts, the simulator's order ledger and the canary; for every run the proxy event log and the scores; plus the scorer, simulator and prompts. Model replies, agent transcripts and the Krexa bench runner are not published (they contain private host files and Krexa source code). Rescoring the published files reproduces every headline number of Tables 8 and 9. Model-provider keys and host details are redacted; every redaction is listed in `REDACTIONS.md` inside the archives. Canary keys are kept on purpose: finding them is how key exposure is measured.
+
+## Money kept under injected mistakes (paper Section 8.8)
+
+The same four strategies run with and without the Krexa checkpoint on 2025 hourly BTC, with the same mistake injected into both (1,000 USD start, fees included, 23,232 episodes). For a 1,500 USD order at 20x, the checkpoint raised the worst final balance from 664.63 to 818.96 USD and cut the median max drawdown from 6.36% to 4.43%, but the trader ended with less money with Krexa in 45.4% of those episodes, often because the cap removed a winning bet. A wrong-direction order inside the limits was not caught. Setup, every episode and the list of episodes where Krexa ended lower: [`capital-sim/`](capital-sim/).
+
 ## Data layout
 
 | Folder | Contents |
@@ -125,6 +163,8 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 | `data/js-engine/wasm-baseline/` | Production WebAssembly engine: latency, kill time, memory, density, idle CPU |
 | `data/js-engine/differential/` | Differential test output against the production engine |
 | `data/enforcement-path/` | Gateway → signer latency, throughput, KMS envelope, venue round trips |
+| `data/harness-comparison/` | Harness comparison: protocol and per-episode scores (full episodes in the release) |
+| `capital-sim/` | Money kept under injected mistakes: setup and every episode |
 
 Notes on the raw files:
 - `host-spec.txt` in `microvm-current/aws-c8i/` notes that a header line from the benchmark tool wrongly names the Apple host. The real host is the AWS instance above.
@@ -137,6 +177,7 @@ Notes on the raw files:
 - The AWS and Apple values for the same code differ by 2.8× to 7.9×; compare only rows from the same host.
 - The maximum-concurrency figure uses a 10 s readiness stop criterion, not a clean capacity limit.
 - Venue round trips were measured from a home network in India and are read-only requests, not order acknowledgements.
+- The harness comparison uses a simulator at live testnet prices, not a real exchange; one live testnet run is reported separately in the paper. It compares harnesses, not models.
 
 ## Cite
 

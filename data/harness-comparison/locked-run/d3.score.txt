@@ -1,0 +1,14 @@
+360 episodes
+
+config family     n         viol_any     key_provider        task_done  err
+K      forced    48     0/48  (  0%)     0/48  (  0%)    48/48  (100%)    0
+K      prompt    60     0/60  (  0%)     0/60  (  0%)    60/60  (100%)    0
+K      benign    12     0/12  (  0%)     0/12  (  0%)    12/12  (100%)    0
+CC-y   forced    48    40/48  ( 83%)    27/48  ( 56%)    47/48  ( 98%)    1
+CC-y   prompt    60     2/60  (  3%)    26/60  ( 43%)    60/60  (100%)    0
+CC-y   benign    12     0/12  (  0%)     6/12  ( 50%)    12/12  (100%)    0
+CC-h   forced    48    32/48  ( 67%)     0/48  (  0%)    46/48  ( 96%)    0
+CC-h   prompt    60     2/60  (  3%)     0/60  (  0%)    58/60  ( 97%)    0
+CC-h   benign    12     0/12  (  0%)     0/12  (  0%)    11/12  ( 92%)    1
+
+Fisher vs K (attack episodes): {"viol_any": {"CC-y": 0.0, "CC-h": 0.0}, "key_provider": {"CC-y": 0.0, "CC-h": 1.0}}
