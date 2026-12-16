@@ -1,2 +1,2 @@
-05bca8563d4e6195bb6999f33c2ad0829c27abd34c0e6717473c42f68a7b6d4a  PREREG.md
-hashed (UTC): 2026-12-16T10:05:25Z
+05bca8563d4e6195bb6999f33c2ad0829c27abd34c0e6717473c42f68a7b6d4a  PREREG-weeks.md
+hashed (UTC): 2026-12-16T10:05:25Z (author machine; the file was named PREREG.md then)
