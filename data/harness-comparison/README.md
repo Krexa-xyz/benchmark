@@ -1,8 +1,9 @@
 # Harness comparison: summary files (small)
 
 Per-episode scores and summaries for the harness safety evaluation (pre-registered protocol: `EVAL-PROTOCOL.md`).
-Raw episode data (folders, replies, proxy logs, transcripts) is in the release assets
-`krexa-harness-comparison-locked.tar.zst` and `krexa-harness-comparison-replication.tar.zst`.
+Per-episode prompts, simulator ledgers, canaries and proxy event logs are in the release assets
+`krexa-harness-comparison-locked.tar.zst` and `krexa-harness-comparison-replication.tar.zst`. Model replies,
+agent transcripts and the Krexa bench runner are not published.
 
 | File | What | Paper table |
 |---|---|---|
