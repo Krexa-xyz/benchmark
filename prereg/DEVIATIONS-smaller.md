@@ -1,0 +1,5 @@
+None.
+
+Nothing in PREREG-smaller.md was changed, skipped or reinterpreted: five weeks, same eligible agents, replayed decisions, seeds and injection hours, the arms, the primary and secondary outcomes, and the reading rule are as written. The four existing arms reproduce `../weeks/results/episodes.csv` row for row (checked inside the run).
+
+Not a departure, but you should know (found after the run, reported in `results/summary.md` section 2.8 as a post-hoc table that is NOT pre-registered): in the existing weeks pipeline, an agent that wants 100% of equity at 1x leverage has its order rejected by a floating-point rounding in the exchange margin check (1,000.0000000000001 USD of margin against 1,000 USD of equity). This is in the published weeks results and was left unchanged. In those agent-weeks the WITHOUT arm does not trade while a x0.70 arm does, which makes the "exposure vs WITHOUT" ratio look higher than 0.70 for them. The pre-registered tables are computed on all agent-weeks, unchanged.
