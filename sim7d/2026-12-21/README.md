@@ -8,6 +8,8 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 
 ## What was measured
 
+**What a "decision" is.** On each tick, the trading agent's strategy code reads the latest prices and its position, and decides whether to trade: buy, sell, change its weights, or do nothing. The time is how long that step takes, including the wait for a free worker. It ends before any order is sent. No AI model is called in this step.
+
 | Name in this repo | What it is |
 |---|---|
 | **WASM baseline** (`wasm-baseline`) | The production engine: QuickJS compiled to WebAssembly (quickjs-emscripten 0.32.0) on Bun 1.5.0, one fresh context per decision, in a pool of worker threads with a 50 ms CPU cap, 32 MiB memory cap and a 5 s wall-clock kill. |
@@ -170,7 +172,7 @@ Practices used, and where they come from:
 - **One main thread.** Both engines are driven from one Bun main thread, as the API does. Its hand-off cost (serialising a call, about 0.4 ms for a heavy one) is inside every number and is shown in Table 6. Throughput is therefore a one-process number, not the engine pool's own ceiling.
 - **Order check.** The signer is called in process with a fixed agent record (no database, no HTTP). The full HTTP path (Table 5 of the main README, also not deployed) is slower per call.
 - **Saturation latency is queueing.** Use Table 4, not Table 3, for how long one decision takes when the machine is not full. Neither was measured on the production server.
-- **A decision is not an order.** These times cover the strategy code in the sandbox. They do not include an AI model's thinking time, the network trip to an exchange or the fill. No full order was timed.
+- **A decision is not an order.** These times cover the strategy code in the sandbox. They do not include an AI model's thinking time, the network trip to an exchange or the fill. No full order was timed. For scale, Hyperliquid publishes a median of 200 ms and a 99th percentile of 900 ms for an order from a client located near it ([Hyperliquid docs](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview#latency)).
 
 ## Files
 

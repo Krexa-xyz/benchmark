@@ -72,7 +72,9 @@ Every number below comes from the raw files in this repo, mainly in [`data/`](da
 
 **Correctness.** The native engine gives the same decision as the production WebAssembly engine in every differential comparison: 444 cases × 5 seeds (2,220 comparisons, raw output in this repo) and 624 cases × 3 seeds (1,872 comparisons, raw output not retained). 14 cases per run differ only in error-message wording. See [`data/js-engine/differential/`](data/js-engine/differential/).
 
-**7-day speed test (21 December 2026, Apple M4 Pro laptop, 8 workers).** A fleet of simulated agents runs through seven simulated days. Time is per sandbox decision (the strategy code only), over all decisions, 10% to 12% of them heavy.
+**7-day speed test (21 December 2026, Apple M4 Pro laptop, 8 workers).** A fleet of simulated agents runs through seven simulated days. Time is per sandbox decision, over all decisions, 10% to 12% of them heavy.
+
+**What a "decision" is.** On each tick, the trading agent's strategy code reads the latest prices and its position, and decides whether to trade: buy, sell, change its weights, or do nothing. The time is how long that step takes, including the wait for a free worker. It ends before any order is sent. No AI model is called in this step.
 
 | Fleet | Engine | Decisions | Decisions per second | Full machine, p50 / p99 (ms) | At 70% speed, p50 / p99 (ms) |
 |---|---|---|---|---|---|
@@ -81,7 +83,7 @@ Every number below comes from the raw files in this repo, mainly in [`data/`](da
 | 154 agents | WASM baseline (production engine) | 4,818,604 | 3,823 | 2.31 / 13.3 | 0.89 / 7.70 |
 | 154 agents | Native engine | 4,818,604 | 4,553 | 1.64 / 11.1 | 1.45 / 8.57 |
 
-There were 0 errors, apart from the 364 deliberately stuck decisions that the sandbox stopped in each full run. Both engines gave the same decisions in all 168 simulated hours. "70% speed" is 70% of the slower engine's top speed, over one simulated day. These are not order times: an AI model's thinking time, the network trip and the fill are not included. It was one run per engine on a working laptop, and 3.47 real days of candles were repeated to fill seven days. Method, charts, raw data and limits: [`sim7d/2026-12-21/`](sim7d/2026-12-21/). This test is not part of paper v0.3.
+There were 0 errors, apart from the 364 deliberately stuck decisions that the sandbox stopped in each full run. Both engines gave the same decisions in all 168 simulated hours. "70% speed" is 70% of the slower engine's top speed, over one simulated day. These are not order times: an AI model's thinking time, the network trip and the fill are not included (see "From decision to exchange" below Table 5b). It was one run per engine on a working laptop, and 3.47 real days of candles were repeated to fill seven days. Method, charts, raw data and limits: [`sim7d/2026-12-21/`](sim7d/2026-12-21/). This test is not part of paper v0.3.
 
 **Table 5. Order-path latency (ms; Apple M4 Pro host; p50 / p99).**
 
@@ -98,12 +100,23 @@ There were 0 errors, apart from the 364 deliberately stuck decisions that the sa
 
 | Venue endpoint | Warm p50 (ms) | Cold p50, new TCP + TLS (ms) |
 |---|---|---|
-| Hyperliquid `/info` | 327 | 292 |
+| Hyperliquid `/info` | 329 | 292 |
 | Base mainnet RPC | 253 | 376 |
 | Monad mainnet RPC | 114 | 202 |
 | Polymarket CLOB | not measured: blocked by the ISP at DNS level | — |
 | Binance futures | 1 of 20 succeeded (ISP block): 227 | 202 (20 of 20) |
 | Jupiter | 174 (29 of 200; 85% HTTP 429) | 195 (30 of 200) |
+
+**From decision to exchange: where the time goes (Hyperliquid).** The rows come from different tests and hosts, so do not add them up.
+
+| Step | p50 (ms) | p99 (ms) | Source |
+|---|---|---|---|
+| The agent's strategy code decides whether to trade (production engine, 115 agents, 70% speed / full machine) | 0.66 / 2.17 | 7.14 / 11.7 | Measured by us: [7-day speed test](sim7d/2026-12-21/) |
+| Network round trip to Hyperliquid (read-only request, warm connection, from India) | 329 | 454 | Measured by us: Table 5b raw data |
+| Hyperliquid order, from sending the request to the committed response (client located near Hyperliquid) | 200 | 900 | **Published by Hyperliquid, not measured by us**: [Hyperliquid docs, Latency](https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview#latency), read 26 December 2026 |
+| Krexa order, from submission to acknowledgement (p50, p95, p99 and success rate) | not measured | not measured | — |
+
+Hyperliquid publishes a median and a 99th percentile, not an average. A client far from Hyperliquid should expect more than its 200 ms. We make no claim about the speed of a full Krexa order until the last row is measured.
 
 **Table 6a. Sandbox isolation suite, run inside real guests on AWS `c8i.4xlarge`.**
 
