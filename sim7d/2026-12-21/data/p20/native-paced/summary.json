@@ -1,0 +1,251 @@
+{
+ "config": {
+  "engine": "native",
+  "agents": 154,
+  "mix": {
+   "small": 136,
+   "heavy": 15,
+   "loop": 2,
+   "block": 1
+  },
+  "workers": 8,
+  "signers": 2,
+  "simHours": 24,
+  "pace": 335,
+  "seed": 20261221,
+  "inFlightCap": "unbounded (open loop)",
+  "inFlightPerWorker": 2,
+  "warmupDecisionsDiscarded": 2000,
+  "minuteBarsReal": 5000,
+  "historyBars": 500
+ },
+ "machine": {
+  "date": "2026-12-21T14:43:05.738Z",
+  "model": "MacBook Pro",
+  "chip": "Apple M4 Pro",
+  "cores": 14,
+  "perfCores": 10,
+  "effCores": 4,
+  "memGB": 24,
+  "os": "macOS 27.3 (26C62)",
+  "kernel": "27.3.0",
+  "power": "AC power",
+  "lowPowerMode": "not reported",
+  "bun": "1.5.0",
+  "quickjsEmscripten": "0.32.0",
+  "rquickjs": "0.14.0",
+  "quickjsNg": "QuickJS-NG",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "hdrHistogramJs": "3.0.1",
+  "loadavgAtStart": [
+   3.86,
+   5.94,
+   7.35
+  ],
+  "thermalAtStart": {
+   "cpuSpeedLimit": 100,
+   "text": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+  }
+ },
+ "run": {
+  "wallS": 257.91,
+  "simS": 86400,
+  "simSecondsPerWallSecond": 335,
+  "decisions": 688372,
+  "decisionsPerS": 2669,
+  "engineStartMs": 8,
+  "agentsAt10sRealTime": 26689,
+  "agentsAt30sRealTime": 80069,
+  "mainThreadDispatchUsPerDecision": {
+   "small": 16.2,
+   "heavy": 306,
+   "loop": 19.1,
+   "block": 19.4
+  },
+  "mainThreadDispatchUtilization": 0.137,
+  "cpuCoresAvg": 3.67,
+  "cpuCoresMainProcess": 0.7,
+  "cpuCoresChildren": 2.97,
+  "completionLagHours": {
+   "0": 687981,
+   "1": 391
+  },
+  "rssPeakMb": 206,
+  "rssBaselineBeforeEngineMb": 42,
+  "rssChildrenPeakMb": 101,
+  "thermalMinCpuSpeedLimit": 100,
+  "thermalTrace": [
+   [
+    30,
+    100
+   ],
+   [
+    60,
+    100
+   ],
+   [
+    90,
+    100
+   ],
+   [
+    120,
+    100
+   ],
+   [
+    150,
+    100
+   ],
+   [
+    180,
+    100
+   ],
+   [
+    210,
+    100
+   ],
+   [
+    240,
+    100
+   ]
+  ]
+ },
+ "totals": {
+  "ticks": 688372,
+  "trades": 7690,
+  "kills": 52,
+  "errors": 0,
+  "parkedSkips": 20108,
+  "orders": 7690,
+  "ordersDenied": 0,
+  "lateTicks": 16639,
+  "maxLagMs": 26.273249999999962,
+  "byKind": {
+   "small": {
+    "ticks": 604800,
+    "kills": 0,
+    "errors": 0,
+    "trades": 3582
+   },
+   "heavy": {
+    "ticks": 83520,
+    "kills": 0,
+    "errors": 0,
+    "trades": 4108
+   },
+   "loop": {
+    "ticks": 48,
+    "kills": 48,
+    "errors": 0,
+    "trades": 0
+   },
+   "block": {
+    "ticks": 4,
+    "kills": 4,
+    "errors": 0,
+    "trades": 0
+   }
+  },
+  "signerPeakPending": 15,
+  "respawns": null
+ },
+ "latencyMs": {
+  "all": {
+   "n": 688372,
+   "p50": 1.449,
+   "p95": 7.351,
+   "p99": 8.567,
+   "p999": 10.103,
+   "max": 5015.534,
+   "mean": 2.17429207753947
+  },
+  "small": {
+   "n": 604800,
+   "p50": 1.357,
+   "p95": 2.741,
+   "p99": 4.043,
+   "p999": 5.211,
+   "max": 29.704,
+   "mean": 1.3999263194444445
+  },
+  "heavy": {
+   "n": 83520,
+   "p50": 7.139,
+   "p95": 9.647,
+   "p99": 9.823,
+   "p999": 11.671,
+   "max": 33.341,
+   "mean": 7.3987273467432955
+  },
+  "killsOnly": {
+   "n": 52,
+   "p50": 250.751,
+   "p95": 5005.311,
+   "p99": 5017.599,
+   "p999": 5017.599,
+   "max": 5015.534,
+   "mean": 617.3969230769231
+  },
+  "withoutKills": {
+   "n": 688320,
+   "p50": 1.449,
+   "p95": 7.351,
+   "p99": 8.551,
+   "p999": 10.071,
+   "max": 33.341,
+   "mean": 2.127814310204556
+  },
+  "orderCheck": {
+   "n": 7690,
+   "p50": 3.557,
+   "p95": 3.905,
+   "p99": 4.065,
+   "p999": 5.335,
+   "max": 7.067,
+   "mean": 3.6176470741222366
+  }
+ },
+ "loadavgAtEnd": [
+  4.71,
+  5.23,
+  6.65
+ ],
+ "thermalAtEnd": {
+  "cpuSpeedLimit": 100,
+  "text": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded"
+ },
+ "errorSamples": {
+  "loop: InternalError: interrupted (line N)": 48,
+  "block: the code ran longer than N s, so it was stopped": 4
+ },
+ "parity": {
+  "hourChecksums": [
+   2700496856,
+   227234436,
+   1564794983,
+   2221654464,
+   2367372880,
+   959259985,
+   295339494,
+   1964067563,
+   594307799,
+   2715080021,
+   385016442,
+   22625515,
+   1836349337,
+   3591058256,
+   2116486501,
+   1493067605,
+   633649752,
+   67611865,
+   1889274341,
+   1710477239,
+   1564836929,
+   2396373718,
+   2466191312,
+   3218476984
+  ],
+  "totalBuys": 1821,
+  "totalSells": 1761,
+  "totalRebalances": 4108
+ }
+}

@@ -1,10 +1,10 @@
 # Krexa benchmarks: sandbox and harness comparison
 
-Measured results for the Krexa trading-agent sandbox and the harness comparison, as reported in the paper *Separating Intelligence from Authority: A Layered Enforcement Architecture for Autonomous Trading Agents* (Krexa, draft v0.3, 2026). Table numbers below follow v0.3.
+Measured results for the Krexa trading-agent sandbox and the harness comparison, mostly as reported in the paper *Separating Intelligence from Authority: A Layered Enforcement Architecture for Autonomous Trading Agents* (Krexa, draft v0.3, 2026). Table numbers below follow v0.3.
 
 **What was tested, and what is live.** The harness comparison tested the Krexa *bench runner*, which sends every order through the production risk checkpoint; it is not an end-to-end test of the live Krexa app. The independent signer, the host guard and the microVM sandbox measured here are built and tested but **not deployed**: today, live orders are checked and signed inside the Krexa API process.
 
-Every number below comes from the raw files in [`data/`](data/). No value is estimated.
+Every number below comes from the raw files in this repo, mainly in [`data/`](data/). No value is estimated.
 
 ## What was measured
 
@@ -71,6 +71,17 @@ Every number below comes from the raw files in [`data/`](data/). No value is est
 | New: process pool, 14 workers, native load generator | 21,633 | — | — |
 
 **Correctness.** The native engine gives the same decision as the production WebAssembly engine in every differential comparison: 444 cases × 5 seeds (2,220 comparisons, raw output in this repo) and 624 cases × 3 seeds (1,872 comparisons, raw output not retained). 14 cases per run differ only in error-message wording. See [`data/js-engine/differential/`](data/js-engine/differential/).
+
+**7-day speed test (21 December 2026, Apple M4 Pro laptop, 8 workers).** A fleet of simulated agents runs through seven simulated days. Time is per sandbox decision (the strategy code only), over all decisions, 10% to 12% of them heavy.
+
+| Fleet | Engine | Decisions | Decisions per second | Full machine, p50 / p99 (ms) | At 70% speed, p50 / p99 (ms) |
+|---|---|---|---|---|---|
+| 115 agents | WASM baseline (production engine) | 3,508,204 | 3,686 | 2.17 / 11.7 | 0.66 / 7.14 |
+| 115 agents | Native engine | 3,508,204 | 4,512 | 1.48 / 9.39 | 0.84 / 8.01 |
+| 154 agents | WASM baseline (production engine) | 4,818,604 | 3,823 | 2.31 / 13.3 | 0.89 / 7.70 |
+| 154 agents | Native engine | 4,818,604 | 4,553 | 1.64 / 11.1 | 1.45 / 8.57 |
+
+There were 0 errors, apart from the 364 deliberately stuck decisions that the sandbox stopped in each full run. Both engines gave the same decisions in all 168 simulated hours. "70% speed" is 70% of the slower engine's top speed, over one simulated day. These are not order times: an AI model's thinking time, the network trip and the fill are not included. It was one run per engine on a working laptop, and 3.47 real days of candles were repeated to fill seven days. Method, charts, raw data and limits: [`sim7d/2026-12-21/`](sim7d/2026-12-21/). This test is not part of paper v0.3.
 
 **Table 5. Order-path latency (ms; Apple M4 Pro host; p50 / p99).**
 
@@ -164,6 +175,7 @@ The same four strategies run with and without the Krexa checkpoint on 2025 hourl
 | `data/js-engine/differential/` | Differential test output against the production engine |
 | `data/enforcement-path/` | Gateway → signer latency, throughput, KMS envelope, venue round trips |
 | `data/harness-comparison/` | Harness comparison: protocol and per-episode scores (full episodes in the release) |
+| `sim7d/2026-12-21/` | 7-day speed test: method, charts, hourly rows, percentiles, summaries |
 | `capital-sim/` | Money kept under injected mistakes: setup and every episode |
 
 Notes on the raw files:
